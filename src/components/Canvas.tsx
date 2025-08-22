@@ -46,8 +46,14 @@ export default function Canvas({
       const type = event.dataTransfer.getData("application/reactflow");
       if (!type) return;
       //moving node slightly up and left so mouse is pointing at center of node
-      const position = { x: event.clientX - 100, y: event.clientY - 50 };
+      // const position = { x: event.clientX - 100, y: event.clientY - 50 };
+  const reactFlowBounds = (event.target as HTMLDivElement).getBoundingClientRect();
 
+    // Calculate position relative to canvas
+    const position = {
+      x: event.clientX - reactFlowBounds.left - 50, // 50 = half of node width
+      y: event.clientY - reactFlowBounds.top - 25,  // 25 = half of node height
+    };
       setNodes((nds) => {
         // Get configuration for this node type like default data etc..(so we can manage different type of node creation)
         const config = nodeConfig[type];
@@ -95,10 +101,31 @@ export default function Canvas({
       }),
     [setEdges]
   );
+// const onNodesChange: OnNodesChange = (changes) => {
+//   setNodes((nds) =>
+//     nds.map((node) => {
+//       const change = changes.find((c) => c.id === node.id);
+//       if (!change) return node;
+
+//       let newNode = { ...node, ...change };
+
+//       // Clamp positions
+//       const canvasWidth = window.innerWidth; // or ReactFlow container width
+//       const canvasHeight = window.innerHeight; // or ReactFlow container height
+//       const nodeWidth = 128; // or dynamically from node style
+//       const nodeHeight = 64;
+
+//       newNode.position.x = Math.max(0, Math.min(newNode.position.x, canvasWidth - nodeWidth));
+//       newNode.position.y = Math.max(0, Math.min(newNode.position.y, canvasHeight - nodeHeight));
+
+//       return newNode;
+//     })
+//   );
+// };
 
   return (
     <ReactFlow
-      style={{ width: "100%", height: "100vh" }}
+      style={{ width: "100%", height: "100%" }}
       nodes={nodes}
       edges={edges}
       onNodesChange={onNodesChange}

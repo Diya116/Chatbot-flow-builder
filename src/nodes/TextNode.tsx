@@ -9,7 +9,7 @@ export const TextNode = ({ data, selected }: { data: any; selected?: boolean }) 
       `}
     >
       {/* Header */}
-      <div className="flex items-center justify-between bg-teal-100 px-3 py-2 rounded-md">
+      <div className="flex items-center justify-between bg-teal-200 px-3 py-2 rounded-md">
         <div className="flex items-center gap-2">
           <MessageCircle size={16} className="text-gray-600" />
           <span className="font-medium text-sm">Send Message</span>

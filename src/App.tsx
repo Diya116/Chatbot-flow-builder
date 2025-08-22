@@ -15,7 +15,7 @@ function App() {
   return (
     <div className="flex flex-col h-screen">
       {/* Header */}
-    <header className="relative flex justify-end items-center p-2 pr-20 bg-primary">
+    <header className="relative flex justify-end items-center p-2 pr-20 bg-gray-100">
   {error && (
     <p className="absolute left-1/2 -translate-x-1/2 bg-red-200 text-black font-semibold py-2 px-4 rounded">
       {error}
@@ -31,7 +31,7 @@ function App() {
 
       {/* Main layout */}
       <main className="flex h-[calc(100vh-50px)]">
-        <section className="flex-1">
+        <section className="flex-1 relative">
           <Canvas
             onNodeSelect={setSelectedNode}
             nodes={nodes}
